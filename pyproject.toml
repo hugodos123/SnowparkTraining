@@ -1,0 +1,44 @@
+[project]
+name = "snowpark_personal_training"
+version = "0.0.1"
+authors = [
+    { name = "Hugo Dos", email = "hugodos123@gmail.com" }
+]
+description = "Personal snowpark personal training project"
+readme = "README.md"
+requires-python = ">=3.11, <3.12"
+classifiers = [
+    "Programming Language :: Python :: 3"
+]
+
+[tool.pytest.ini_options]
+addopts = "--log-cli-level INFO --junitxml junit/test-results.xml" # To activate for debug during local unit tests
+#addopts = "--cov src --cov-report html --cov-report xml --cov-branch --log-cli-level INFO --junitxml junit/test-results.xml"
+pythonpath = [
+    ".", "src",
+]
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.12"
+snowflake-snowpark-python = ">=1.37.0"
+numpy = ">=2.3.0"
+pandas = ">=2.3.2"
+pyarrow = ">=21.0.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^6.2.5"
+pytest-cov = "^4.0.0"
+black = ">=25.0.0"
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+line_length = 120
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
